@@ -10,6 +10,9 @@ import proj9 from "./assets/proj9.png";
 import proj10 from "./assets/proj10.png";
 import proj11 from "./assets/proj11.png";
 import page from "./assets/page.png";
+import projSap from "./assets/proj-sap-plataforma.svg";
+import projImpecable from "./assets/proj-impecable-web.jpg";
+import projDomus from "./assets/proj-domus.jpg";
 import sapOrquestador from "./assets/FlujoOrquestador.png";
 import sapListarOrdenes from "./assets/ListarOrdenesSap.png";
 import sapReconocerFacturas from "./assets/ReconocerFacturas.png";
@@ -28,6 +31,9 @@ const IMG = {
   "assets/proj10.png": proj10,
   "assets/proj11.png": proj11,
   "assets/page.png": page,
+  "assets/proj-sap-plataforma.svg": projSap,
+  "assets/proj-impecable-web.jpg": projImpecable,
+  "assets/proj-domus.jpg": projDomus,
   "assets/sap-orquestador.png": sapOrquestador,
   "assets/sap-listar-ordenes.png": sapListarOrdenes,
   "assets/sap-reconocer-facturas.png": sapReconocerFacturas,
@@ -148,6 +154,10 @@ const SAP_FLOWS = [
 ];
 
 const PROJECTS = [
+  ["Plataforma operativa conectada a SAP Business One","ERP + SAP",
+   "Aplicación web para la operación diaria de una lavandería industrial: ventas y cotizaciones, clientes y leads, cobros, pagos, bancos y cajas, cartera, rutas de recolección y entrega, el flujo de planta (selección, prendas listas, entrega y firma del cliente) y un portal para clientes. Un worker en segundo plano sincroniza con SAP Business One por Service Layer y concilia las ventas web contra el ERP, con roles por área y auditoría.",
+   ["React","Vite","SAP Business One","Service Layer / OData"],"assets/proj-sap-plataforma.svg",
+   "Operations platform connected to SAP Business One","Web app for the daily operation of an industrial laundry: sales and quotes, customers and leads, collections, payments, banks and cash registers, receivables, pickup and delivery routes, the plant workflow (sorting, ready garments, delivery and customer signature) and a customer portal. A background worker syncs with SAP Business One through the Service Layer and reconciles web sales against the ERP, with role-based access and an audit log."],
   ["Automatización integral para lavandería","Freelance",
    "Sistema completo en n8n con flujo orquestador, subflujos especializados, agentes LangChain que interpretan lenguaje natural y Google Sheets como capa de datos para pedidos y clientes.",
    ["n8n","LangChain","Google Sheets","REST API"],"assets/proj11.png",
@@ -184,6 +194,16 @@ const PROJECTS = [
    "Flujo que extrae posts de Instagram, aplica un filtro IA para clasificar entre noticias y publicidad, transforma el diseño con nueva marca y publica automáticamente con caption generado.",
    ["n8n","OpenAI","Banana Pro","Instagram API"],"assets/proj5.png",
    "AI social post generator","Flow that pulls Instagram posts, applies an AI filter to classify news versus advertising, restyles the design under a new brand and publishes automatically with a generated caption."],
+  ["La Impecable — Web de lavandería y tintorería","Web",
+   "Sitio que diseñé y desarrollé para una lavandería con planta propia. Separa el servicio para hogares (lavado por libra, recolección a domicilio, entrega en 24 h) del servicio para empresas (ruta semanal, tarifa por volumen, factura con RUC), explica el proceso en 4 etapas y lleva cada visita a un pedido por WhatsApp.",
+   ["JavaScript","Responsive","WhatsApp"],"assets/proj-impecable-web.jpg",
+   "La Impecable — Laundry and dry-cleaning website","Site I designed and built for a laundry with its own plant. It separates the service for homes (wash by the pound, home pickup, 24-hour delivery) from the service for businesses (weekly route, volume pricing, tax invoices), explains the 4-step process and turns each visit into a WhatsApp order.",
+   "https://lavanderialaimpecable.com/"],
+  ["Domus Capital — Presentación de inversión inmobiliaria","Web + IA",
+   "Sitio en inglés para presentar una oportunidad de inversión inmobiliaria en Orlando: escenario financiero proyectado, galería de renders conceptuales, archivo de un proyecto anterior y llamada a invertir. Construido con Lovable a pedido del cliente.",
+   ["Lovable","Responsive","Inglés"],"assets/proj-domus.jpg",
+   "Domus Capital — Real estate investment presentation","English-language site that presents a real estate investment opportunity in Orlando: projected financial scenario, gallery of conceptual renderings, archive of a past project and a call to invest. Built with Lovable at the client's request.",
+   "https://investments.domuscapitalusa.com/"],
   ["Botsconia — Landing page","Web",
    "Landing page para empresa de automatizaciones. Diseño orientado a conversión, con integración de formularios y llamadas a la acción claras.",
    ["JavaScript","HTML/CSS","GitHub Pages"],"assets/page.png",
@@ -422,7 +442,7 @@ export default function App() {
       <section id="projects" style={{ maxWidth: 1120, margin: "0 auto", padding: "7rem 3rem", borderTop: `1px solid ${BORDER}` }}>
         {sectionHead("04", t.projTitle, t.projSub)}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(330px,1fr))", gap: 14 }}>
-          {PROJECTS.map(([titleEs, badge, descEs, tags, img, titleEn, descEn]) => (
+          {PROJECTS.map(([titleEs, badge, descEs, tags, img, titleEn, descEn, url]) => (
             <div key={img + titleEs} style={{ background: SURFACE, border: `1px solid ${BORDER}`, borderRadius: 8, overflow: "hidden", display: "flex", flexDirection: "column", transition: "border-color .2s" }} {...hover(null, "borderColor", "rgba(74,158,255,0.4)", BORDER)}>
               <div onClick={() => setLightbox(IMG[img])} style={{ position: "relative", height: 172, overflow: "hidden", cursor: "zoom-in", flexShrink: 0 }}>
                 <img src={IMG[img]} alt={en ? titleEn : titleEs} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
@@ -432,6 +452,7 @@ export default function App() {
               <div style={{ padding: "1.1rem 1.25rem", flex: 1 }}>
                 <div style={{ fontFamily: MONO, fontSize: "0.82rem", fontWeight: 700, color: "#fff", marginBottom: "0.55rem", lineHeight: 1.4 }}>{en ? titleEn : titleEs}</div>
                 <p style={{ fontSize: "0.775rem", color: "rgba(255,255,255,0.42)", lineHeight: 1.75, textWrap: "pretty" }}>{en ? descEn : descEs}</p>
+                {url && <a href={url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "0.6rem", fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", color: ACCENT, textDecoration: "none" }}>{en ? "VIEW SITE ↗" : "VER SITIO ↗"}</a>}
               </div>
               <div style={{ padding: "0.7rem 1.25rem", borderTop: "1px solid rgba(74,158,255,0.1)", display: "flex", flexWrap: "wrap", gap: 5 }}>{tags.map(tag)}</div>
             </div>
